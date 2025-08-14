@@ -1,0 +1,13 @@
+
+# Désactive la veille hybride pour le mode secteur
+powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP STANDBYMODE 0
+
+# Désactive la veille hybride pour le mode batterie
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_SLEEP STANDBYMODE 0
+
+# Applique les changements
+powercfg /SETACTIVE SCHEME_CURRENT
+
+#vérification et accès aux autres informations relatives à l'alimentation, la battarderie et les économies d'énergie
+powercfg /query > powercfg_output.txt
+notepad powercfg_output.txt
